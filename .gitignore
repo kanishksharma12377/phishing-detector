@@ -1,0 +1,26 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environments
+venv/
+env/
+ENV/
+
+# Environment variables
+.env
+.env.local
+
+# Database
+*.sqlite3
+*.db
+backend/scan_history.db
+
+# Uploads
+uploads/
+backend/uploads/
+
+# OS generated files
+.DS_Store
+Thumbs.db

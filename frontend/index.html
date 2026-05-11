@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phishing Detector</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- Header -->
+    <header>
+      <h1>Phishing Detector</h1>
+      <p class="subtitle">
+        Analyze URLs and emails for phishing threats using advanced detection with VirusTotal and PhishTank
+      </p>
+    </header>
+
+    <!-- Tab Switcher -->
+    <div class="tabs">
+      <button class="tab active" id="tab-url" onclick="switchTab('url')">
+        Check URL
+      </button>
+      <button class="tab" id="tab-email" onclick="switchTab('email')">
+        Check Email
+      </button>
+    </div>
+
+    <!-- Input Area -->
+    <div class="input-card">
+
+      <!-- URL Mode -->
+      <div id="mode-url">
+        <label for="url-input">Enter URL or domain:</label>
+        <input
+          type="text"
+          id="url-input"
+          placeholder="https://example.com"
+          autocomplete="off"
+          spellcheck="false"
+        />
+      </div>
+
+      <!-- Email Mode -->
+      <div id="mode-email" style="display:none;">
+        <div class="email-fields">
+          <div class="field">
+            <label for="email-sender">Sender Email Address:</label>
+            <input
+              type="email"
+              id="email-sender"
+              placeholder="sender@example.com"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
+
+          <div class="field">
+            <label for="email-subject">Subject Line:</label>
+            <input
+              type="text"
+              id="email-subject"
+              placeholder="e.g., Verify Your Account Immediately"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
+
+          <div class="field">
+            <label for="email-body">Email Body:</label>
+            <textarea
+              id="email-body"
+              rows="8"
+              placeholder="Paste the email content here..."
+              spellcheck="false"
+            ></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Analyze Button -->
+      <button class="analyze-btn" id="analyze-btn" onclick="runAnalysis()">
+        <span id="btn-text">Analyze</span>
+        <span id="btn-loader" style="display:none;">Analyzing...</span>
+      </button>
+
+    </div>
+
+    <!-- Results Area -->
+    <div class="results" id="results" style="display:none;">
+
+      <!-- Risk Badge -->
+      <div class="risk-header">
+        <div class="risk-badge" id="risk-badge">-</div>
+        <div class="score-display">
+          <span class="score-label">Risk Score</span>
+          <span class="score-number" id="score-number">0</span>
+          <span class="score-max">/ 100</span>
+        </div>
+      </div>
+
+      <!-- Score Bar -->
+      <div class="score-bar-wrap">
+        <div class="score-bar-bg">
+          <div class="score-bar-fill" id="score-bar-fill"></div>
+        </div>
+        <div class="score-bar-labels">
+          <span>0</span>
+          <span>50</span>
+          <span>100</span>
+        </div>
+      </div>
+
+      <!-- Antivirus Results -->
+      <div class="antivirus-section" id="antivirus-section" style="display:none;">
+        <h3>Antivirus Scan Results</h3>
+        <div id="antivirus-results"></div>
+      </div>
+
+      <!-- PhishTank Results -->
+      <div class="phishtank-section" id="phishtank-section" style="display:none;">
+        <h3>PhishTank Database Check</h3>
+        <p id="phishtank-result"></p>
+      </div>
+
+      <!-- Flags List -->
+      <div class="flags-section" id="flags-section">
+        <h3>Risk Indicators</h3>
+        <ul class="flags-list" id="flags-list"></ul>
+      </div>
+
+      <!-- Embedded URLs -->
+      <div class="url-results" id="url-results" style="display:none;">
+        <h3>Embedded URLs</h3>
+        <div id="url-results-list"></div>
+      </div>
+
+      <!-- No Flags -->
+      <div class="no-flags" id="no-flags" style="display:none;">
+        <p>No significant threats detected. Exercise caution with unknown senders.</p>
+      </div>
+
+    </div>
+
+    <!-- Disclaimer -->
+    <footer>
+      <p>
+        This tool uses heuristic analysis and is not guaranteed to be 100% accurate.
+        Always verify through official channels. Never click links you are unsure about.
+      </p>
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
